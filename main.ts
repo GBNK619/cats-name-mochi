@@ -8,16 +8,17 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, 'output');
 
-const LINE =
+const CAT_LINE =
   'Mochi: named after the rice cake, because he is white, round, and disappears the moment you look away from the plate.';
 
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
+writeFileSync(join(out, 'entry.txt'), CAT_LINE, 'utf8');
 
-// Read-back validation: the written file must be byte-identical to the line.
+// The whole entry is one line, so a single stray byte is the whole entry wrong.
+// Read the file back and refuse to finish unless it matches exactly.
 const written = readFileSync(join(out, 'entry.txt'), 'utf8');
-if (written !== LINE) {
+if (written !== CAT_LINE) {
   throw new Error(
-    `main.ts: validation failed: entry.txt is ${written.length} characters, expected ${LINE.length}`,
+    `main.ts: validation failed: entry.txt is ${written.length} characters, expected ${CAT_LINE.length}`,
   );
 }
